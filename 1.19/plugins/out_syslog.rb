@@ -249,7 +249,7 @@ module RemoteSyslogSender
             @socket = OpenSSL::SSL::SSLSocket.new(@tcp_socket, context)
             @socket.hostname = @remote_hostname unless @remote_hostname.match?(/\A[\d.]+\z|:/)
             @socket.connect
-            @socket.post_connection_check(@remote_hostname)
+            @socket.post_connection_check(@remote_hostname) unless @verify_mode == OpenSSL::SSL::VERIFY_NONE
             # raise "verification error" if @socket.verify_result != OpenSSL::X509::V_OK
           else
             @socket = @tcp_socket
